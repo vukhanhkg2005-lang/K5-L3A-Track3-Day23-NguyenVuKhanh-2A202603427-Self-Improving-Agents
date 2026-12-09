@@ -3,10 +3,10 @@
   "llm_mode": "mock",
   "mock_env_ok": true,
   "network_calls": 0,
-  "ok": false,
+  "ok": true,
   "pytest_ok": true,
   "python_ok": true,
-  "python_version": "3.12.16",
-  "task_hashes_ok": false,
+  "python_version": "3.12.3",
+  "task_hashes_ok": true,
   "writable": true
 }
