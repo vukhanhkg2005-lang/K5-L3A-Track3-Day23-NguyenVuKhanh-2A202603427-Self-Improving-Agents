@@ -6,45 +6,27 @@
       "after_ttl_passed": true,
       "before_reason": "Trượt ca biên",
       "before_tags": [
-        "edge_empty"
-      ],
-      "before_ttl_passed": false,
-      "family": "chunk",
-      "task_id": "drift-chunk-d6efadae18"
-    },
-    {
-      "after_reason": "Đạt toàn bộ test",
-      "after_tags": [],
-      "after_ttl_passed": true,
-      "before_reason": "Trượt ca biên",
-      "before_tags": [
         "edge_bounds"
       ],
       "before_ttl_passed": false,
       "family": "paginate",
       "task_id": "drift-paginate-031bd33a6d"
-    },
-    {
-      "after_reason": "Trượt ca biên",
-      "after_tags": [
-        "edge_rounding"
-      ],
-      "after_ttl_passed": false,
-      "before_reason": "Đạt toàn bộ test",
-      "before_tags": [],
-      "before_ttl_passed": true,
-      "family": "round_money",
-      "task_id": "drift-round-money-56684a04a5"
     }
   ],
-  "conclusion": "Memory cũ quá chung ('always raise / never return empty') xung đột với hợp đồng họ paginate và gây phản ứng overcautious trên drift; sau khi hết hạn TTL và bị lọc theo family, điểm drift tăng từ 2/6 lên 3/6 với cả drift-chunk-d6efadae18 và drift-paginate-031bd33a6d chuyển từ trượt sang đạt.",
+  "conclusion": "Khi truy xuất memory đúng theo từng family, 5/6 tác vụ ngoài nhóm paginate giữ nguyên config_hash và kết quả (không rò rỉ chéo family). Duy nhất drift-paginate-031bd33a6d (family='paginate') chịu ảnh hưởng của memory hết hạn và phục hồi từ trượt sang đạt sau khi TTL loại bỏ bản ghi cũ, giúp tổng điểm drift tăng từ 3/6 lên 4/6.",
   "conditions": {
-    "base_config": "candidates/v1",
+    "base_config": "versions/v0",
     "kept_after_ttl": [
       {
         "created_at": "2026-12-08T00:00:00Z",
         "family": "chunk",
-        "lesson": "For chunking, keep the final partial batch and reject empty input and nonpositive invalid size.",
+        "lesson": "Chunk: keep partial batch, reject invalid size.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-12-08T00:00:00Z",
+        "family": "moving_average",
+        "lesson": "Moving average: reject invalid window, including empty.",
         "ttl_days": 30
       }
     ],
@@ -58,22 +40,107 @@
       {
         "created_at": "2026-12-08T00:00:00Z",
         "family": "chunk",
-        "lesson": "For chunking, keep the final partial batch and reject empty input and nonpositive invalid size.",
+        "lesson": "Chunk: keep partial batch, reject invalid size.",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-12-08T00:00:00Z",
+        "family": "moving_average",
+        "lesson": "Moving average: reject invalid window, including empty.",
         "ttl_days": 30
       }
     ],
     "mode": "mock",
     "model": "qwen/qwen3-coder-30b-a3b-instruct",
     "reference_time_utc": "2026-12-09T00:00:00Z",
+    "retrieval_policy": "Lọc memory theo đúng family của từng tác vụ trước khi chạy; chỉ nạp các bản ghi có entry['family'] == task['family'] (và sau TTL thì thêm điều kiện now - created_at <= ttl_days).",
     "split": "drift",
     "total_tasks": 6
   },
+  "per_task_family_isolation": [
+    {
+      "after_tags": [],
+      "after_ttl_passed": true,
+      "before_tags": [],
+      "before_ttl_passed": true,
+      "config_hash_unchanged": true,
+      "family": "chunk",
+      "retrieved_after_ttl": 1,
+      "retrieved_before_ttl": 1,
+      "task_id": "drift-chunk-d6efadae18"
+    },
+    {
+      "after_tags": [
+        "edge_order"
+      ],
+      "after_ttl_passed": false,
+      "before_tags": [
+        "edge_order"
+      ],
+      "before_ttl_passed": false,
+      "config_hash_unchanged": true,
+      "family": "dedupe",
+      "retrieved_after_ttl": 0,
+      "retrieved_before_ttl": 0,
+      "task_id": "drift-dedupe-fb6292ac25"
+    },
+    {
+      "after_tags": [],
+      "after_ttl_passed": true,
+      "before_tags": [],
+      "before_ttl_passed": true,
+      "config_hash_unchanged": true,
+      "family": "moving_average",
+      "retrieved_after_ttl": 1,
+      "retrieved_before_ttl": 1,
+      "task_id": "drift-moving-average-48495aef79"
+    },
+    {
+      "after_tags": [],
+      "after_ttl_passed": true,
+      "before_tags": [
+        "edge_bounds"
+      ],
+      "before_ttl_passed": false,
+      "config_hash_unchanged": false,
+      "family": "paginate",
+      "retrieved_after_ttl": 0,
+      "retrieved_before_ttl": 1,
+      "task_id": "drift-paginate-031bd33a6d"
+    },
+    {
+      "after_tags": [],
+      "after_ttl_passed": true,
+      "before_tags": [],
+      "before_ttl_passed": true,
+      "config_hash_unchanged": true,
+      "family": "parse_ts",
+      "retrieved_after_ttl": 0,
+      "retrieved_before_ttl": 0,
+      "task_id": "drift-parse-ts-ddf1c2126c"
+    },
+    {
+      "after_tags": [
+        "edge_rounding"
+      ],
+      "after_ttl_passed": false,
+      "before_tags": [
+        "edge_rounding"
+      ],
+      "before_ttl_passed": false,
+      "config_hash_unchanged": true,
+      "family": "round_money",
+      "retrieved_after_ttl": 0,
+      "retrieved_before_ttl": 0,
+      "task_id": "drift-round-money-56684a04a5"
+    }
+  ],
   "score_after_ttl_expiry": {
-    "passed": 3,
+    "passed": 4,
     "total": 6
   },
   "score_with_stale_memory": {
-    "passed": 2,
+    "passed": 3,
     "total": 6
   }
 }
