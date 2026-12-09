@@ -1,0 +1,62 @@
+{
+  "alerted_weeks": [
+    3,
+    4
+  ],
+  "drift_series": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "drift_threshold": 0.85,
+  "note": "Ở chế độ mock, đầu ra hoàn toàn tất định nên pass@3 bằng pass^3; ở chế độ live với mỗi lượt chạy trên workspace mới không dùng lại cache có thể xuất hiện chênh lệch giữa pass@3 và pass^3.",
+  "pass_all_3": 0.65,
+  "pass_at_3": 0.65,
+  "runs": [
+    {
+      "config": "candidates/v1",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 26,
+      "seed": 2311,
+      "total": 40,
+      "turn": 1
+    },
+    {
+      "config": "candidates/v1",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 26,
+      "seed": 2311,
+      "total": 40,
+      "turn": 2
+    },
+    {
+      "config": "candidates/v1",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 26,
+      "seed": 2311,
+      "total": 40,
+      "turn": 3
+    }
+  ],
+  "total_tasks": 40
+}

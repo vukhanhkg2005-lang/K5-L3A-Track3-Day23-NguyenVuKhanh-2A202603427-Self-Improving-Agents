@@ -1,0 +1,64 @@
+{
+  "k": 5,
+  "note": "Trong lượt đo mock với 5 ứng viên có chất lượng thật khác nhau, bản chọn tốt nhất trên val (s2_c3_chunk_dedupe_ma: 35/40 = 87,5%) đạt 19/20 = 95,0% trên val_b (dao động mẫu nhỏ n=20). Trong mô phỏng 5.000 lượt khi 5 ứng viên cùng tỷ lệ thật 60,0%, điểm cao nhất kỳ vọng trên 40 tác vụ là 69,01% (+9,01 pp thiên lệch lựa chọn).",
+  "selected_candidate": "s2_c3_chunk_dedupe_ma",
+  "selected_val_score": {
+    "passed": 35,
+    "rate": 0.875,
+    "total": 40
+  },
+  "selection_optimism_pp": -7.5,
+  "selection_rule": "Chọn ứng viên có tỷ lệ đạt trên val cao nhất (nếu hòa, chọn ít token trung bình mỗi tác vụ hơn).",
+  "simulation": {
+    "mean_best": 0.69013,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "val_b_score": {
+    "passed": 19,
+    "rate": 0.95,
+    "total": 20
+  },
+  "val_scores": [
+    {
+      "added_instruction": "For chunking, keep the final partial batch and reject empty input and nonpositive invalid size. For moving averages, reject an invalid window longer than the input or empty.",
+      "candidate": "s2_c1_chunk_ma",
+      "mean_tokens_per_task": 512.65,
+      "val_passed": 29,
+      "val_rate": 0.725,
+      "val_total": 40
+    },
+    {
+      "added_instruction": "For chunking, keep the partial batch and reject nonpositive or invalid size.",
+      "candidate": "s2_c2_chunk_only",
+      "mean_tokens_per_task": 487.375,
+      "val_passed": 25,
+      "val_rate": 0.625,
+      "val_total": 40
+    },
+    {
+      "added_instruction": "For chunking, keep partial batch and reject invalid size. For moving average, reject invalid window including empty. For dedupe, keep first occurrence in order.",
+      "candidate": "s2_c3_chunk_dedupe_ma",
+      "mean_tokens_per_task": 511.45,
+      "val_passed": 35,
+      "val_rate": 0.875,
+      "val_total": 40
+    },
+    {
+      "added_instruction": "For dedupe, keep the first occurrence of each item in encounter order.",
+      "candidate": "s2_c4_dedupe_only",
+      "mean_tokens_per_task": 484.925,
+      "val_passed": 25,
+      "val_rate": 0.625,
+      "val_total": 40
+    },
+    {
+      "added_instruction": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Dedupe: keep first occurrence in encounter order.",
+      "candidate": "s2_c5_all_rules",
+      "mean_tokens_per_task": 509.375,
+      "val_passed": 32,
+      "val_rate": 0.8,
+      "val_total": 40
+    }
+  ]
+}
