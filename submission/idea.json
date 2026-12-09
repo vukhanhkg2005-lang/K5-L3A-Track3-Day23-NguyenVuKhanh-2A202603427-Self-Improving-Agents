@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Các tác vụ họ chunk (dev-chunk-50ce085b3a, dev-chunk-5a0b7d48d0, dev-chunk-f227677edf) và moving_average (dev-moving-average-67f4d2b7bd, dev-moving-average-e03ee8f35c, dev-moving-average-fb26dc304b) đều qua test visible nhưng trượt evaluator do bỏ sót điều kiện biên về đầu vào rỗng, kích thước/cửa sổ không dương và giữ phần dư cuối ở chunk.",
+  "lesson": "For chunking, keep the final partial batch and reject empty input and nonpositive size. For moving averages, reject a nonpositive window and a window longer than the input, including empty input.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 15.0,
+  "predicted_token_change_pct": 10.0
 }
